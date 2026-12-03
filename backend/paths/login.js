@@ -12,9 +12,17 @@ router.post('/', async (req, res) => {
 
     //if no match - res.send(no account)
 
-    //res.send(some id to get back for auth code matching)
-    //update user-secret db with this temp id
-    res.send('Login succesful!')
+    //generate secret key
+
+    //symmetric encrytion of secret key and store in db
+
+    //send secret key plaintext and temporary id
+    //update db with temp id
+    const identifier = '123'
+    const secret_key = '...'
+
+    res.cookie('identifier', identifier, {expires: new Date(Date.now() + 300000), httpOnly: true, sameSite: 'Strict', })
+    .send(JSON.stringify({'secret_key': secret_key}))
 })
 
 
