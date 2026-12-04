@@ -13,4 +13,14 @@ export default defineConfig({
     // Added tailwindcss to plugins
     tailwindcss()
   ],
+
+  // Forward API requests to the Express backend
+  server: {
+    proxy: {
+      '/api': {
+        target: 'http://localhost:3000',
+        changeOrigin: true
+      }
+    }
+  }
 })
