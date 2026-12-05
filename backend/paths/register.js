@@ -12,13 +12,7 @@ router.post('/', async (req, res) => {
     //salt and hash password
 
     //store password and salt string in db
-
-    //generate secret key
-
-    //symmetric encrytion of secret key and store in db
-
-    //send secret key plaintext and temporary id
-    //update db with temp id
+    
     res.send('Registration succesful!')
 })
 
