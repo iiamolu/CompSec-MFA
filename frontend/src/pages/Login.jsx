@@ -41,6 +41,7 @@ function Login() {
                 {/* type="password" visually masks on UI */}
                 <input 
                 id="password" 
+                // masks password
                 type="password" 
                 name="password"
                 // event listener
