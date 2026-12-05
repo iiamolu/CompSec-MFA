@@ -6,6 +6,11 @@ function Login() {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
 
+    // Handle login form submission
+    const handleSubmit = (e) => {
+    e.preventDefault();
+    };
+
     // Display
     return(
         // Center
@@ -23,7 +28,11 @@ function Login() {
             </div>
 
             {/* Flex column so that username and password aren't next to eachother; limit form's width */}
-            <form className="flex flex-col gap-2 w-full max-w-sm">
+            <form 
+            // Handles form submission
+            onSubmit={handleSubmit}
+            className="flex flex-col gap-2 w-full max-w-sm"
+            >
                 <label htmlFor="username">Username</label>
                 <input 
                 id="username" 
