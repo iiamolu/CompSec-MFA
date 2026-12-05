@@ -1,8 +1,7 @@
-export const parseUserInfo = async (req) => {
-    const body = await req.body
+export const parseUserInfo = (req) => {
+    const body = req.body
     const username = body.username
     const password = body.password
 
     return [username, password]
 }
-
