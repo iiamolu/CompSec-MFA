@@ -1,4 +1,16 @@
+// Allows a component to store and update information (keep track of what the user types into the username and password fields)
+import { useState } from "react";
+
 function Login() {
+    // Store user input
+    const [username, setUsername] = useState("");
+    const [password, setPassword] = useState("");
+
+    // Handle login form submission
+    const handleSubmit = (e) => {
+    e.preventDefault();
+    };
+
     // Display
     return(
         // Center
@@ -16,12 +28,19 @@ function Login() {
             </div>
 
             {/* Flex column so that username and password aren't next to eachother; limit form's width */}
-            <form className="flex flex-col gap-2 w-full max-w-sm">
+            <form 
+            // Handles form submission
+            onSubmit={handleSubmit}
+            className="flex flex-col gap-2 w-full max-w-sm"
+            >
                 <label htmlFor="username">Username</label>
                 <input 
                 id="username" 
                 type="text" 
                 name="username"
+                // event listener
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
                 className="border border-gray-300 rounded-lg p-2 focus:border-sky-400 focus:ring-2 focus:ring-sky-200 focus:outline-none" 
                 required
                 />
@@ -31,8 +50,12 @@ function Login() {
                 {/* type="password" visually masks on UI */}
                 <input 
                 id="password" 
+                // masks password
                 type="password" 
                 name="password"
+                // event listener
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
                 className="border border-gray-300 rounded-lg p-2 focus:border-sky-400 focus:ring-2 focus:ring-sky-200 focus:outline-none"
                 required
                 />
