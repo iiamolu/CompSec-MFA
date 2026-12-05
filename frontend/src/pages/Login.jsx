@@ -6,10 +6,57 @@ function Login() {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
 
+    // Store login error messages
+    const [error, setError] = useState("");
+
+    // Track whether a login request is being processed
+    const [loading, setLoading] = useState(false);
+
     // Handle login form submission
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
     e.preventDefault();
+
+    // Clear previous error messages
+    setError("");
+
+    // Indicate that the login request is being processed
+    setLoading(true);
+
+    try {
+        // Send login credentials to the backend
+        const response = await fetch('/api/login', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                username: username,
+                password: password
+            })
+        });
+
+        // Convert backend response into a JavaScript object
+        // Check if the backend request was successful
+        if (!response.ok) {
+            throw new Error("Login request failed");
+        }
+        const data = await response.json();
+
+        // Temporarily verify that the secret key was received
+        console.log("Secret key received:", Boolean(data.secret_key));
+
+    } catch (err) {
+        // Display error in developer console
+        console.error("Login error:", err.message);
+
+        // Display error to the user
+        setError("Unable to sign in. Please try again.");
+    } finally {
+    // Reset loading state after request completes
+    setLoading(false);
+    }
     };
+    
 
     // Display
     return(
@@ -60,12 +107,19 @@ function Login() {
                 required
                 />
                 
+                {/* Display error message if an error occurs */}
+                {error && (
+                    <p role="alert" className="text-red-600 text-sm text-center">
+                        {error}
+                    </p>
+                )}
                 {/* Giving the button color */}
                 <button 
                 type="submit"
-                className="bg-sky-300 text-sky-950 font-semibold py-3 px-4 rounded-lg hover:bg-sky-400 transition-colors"
+                disabled={loading}
+                className="bg-sky-300 text-sky-950 font-semibold py-3 px-4 rounded-lg hover:bg-sky-400 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                    Sign In
+                    {loading ? "Signing in..." : "Sign In"}
                     </button>
             </form>
 
