@@ -9,3 +9,12 @@ export const generateSalt = async () => {
     const salt = await bcrypt.genSalt(SALT_ROUNDS);
     return salt;
 }
+
+// Hashes password using randomly generated salt
+export const hashPassword = async (password) => {
+    const salt = await generateSalt();
+    const hashedPassword = await bcrypt.hash(password, salt);
+
+    // Will be stored in MySQL db
+    return hashedPassword;
+}
