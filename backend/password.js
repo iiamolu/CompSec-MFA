@@ -18,3 +18,10 @@ export const hashPassword = async (password) => {
     // Will be stored in MySQL db
     return hashedPassword;
 }
+
+// Verify entered password matches stored password hash
+export const verifyPassword = async (password, hashedPassword) => {
+    const isMatch = await bcrypt.compare(password, hashedPassword);
+    return isMatch;
+}
+
