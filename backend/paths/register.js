@@ -1,5 +1,6 @@
 import { Router } from 'express'
 import { parseUserInfo } from '../utils.js'
+import { hashPassword } from '../password.js'
 const router = Router()
 
 router.post('/', async (req, res) => {
@@ -7,11 +8,10 @@ router.post('/', async (req, res) => {
 
     //if user already exists - res.send(duplicate account)
 
-    // generate salt string
-    
-    //salt and hash password
+    // salt and hash password
+    const hashedPassword = await hashPassword(password);
 
-    //store password and salt string in db
+    //store hashed password in db
     
     res.send('Registration succesful!')
 })

@@ -1,16 +1,24 @@
 import { Router } from 'express'
 import { parseUserInfo } from '../utils.js'
+import { verifyPassword } from '../password.js'
 const router = Router()
 
 router.post('/', async (req, res) => {
     const [username, password] = parseUserInfo(req)
 
+    // Temporary simulation of stored database password
+    // const storedHash = await hashPassword("TestPassword123");
+
     
-    //user-pword database query for pword and salt
+    // Verify password using salt embedded in stored hash
+    const isMatch = await verifyPassword(password, storedHash);
 
-    //salt and hash -> compare
-
-    //if no match - res.send(no account)
+    // Reject invalid credentials before MFA
+    if (!isMatch) {
+        return res.status(401).json({
+            message: "Invalid username or password"
+        });
+    }
 
     //generate secret key
 
