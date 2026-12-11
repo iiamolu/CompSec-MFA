@@ -1,4 +1,5 @@
 import { Router } from 'express'
+// import { generate, verify } from 'otplib'
 const router = Router()
 
 router.post('/', async (req, res) => {
@@ -9,6 +10,8 @@ router.post('/', async (req, res) => {
     //symmetric decryption of secret key
 
     //calc otp for past, present, and future 30 second intervals
+    // const token = await generate({secret})
+    // const result = await verify({ secret, token }) // { valid: true }
 
     //if not match res.send(wrong code)
 
