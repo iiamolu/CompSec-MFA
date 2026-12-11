@@ -29,6 +29,16 @@ export async function saveLoginChallenge(userId, encryptedSecretKey, tempIdentif
     );
 }
 
+export async function grantTempId(userId, tempIdentifier, expiresAt) {
+    const db = await dbPromise;
+    await db.run(
+        `UPDATE users
+         SET temp_identifier = ?, temp_expires_at = ?
+         WHERE id = ?`,
+        [tempIdentifier, expiresAt, userId]
+    );
+}
+
 export async function getUserByTempId(tempIdentifier) {
     const db = await dbPromise;
     return await db.get(

@@ -1,10 +1,11 @@
 import QRCode from 'react-qr-code'
 
-export default function QRCodeDisplay({secret_string}){
+export default function QRCodeDisplay({secretKey, setSecretKey}){
     function handleBack(){
         window.location.href = '#login'
     }
     function handleContinue(){
+        setSecretKey('')
         window.location.href = '#validate'
     }
 
@@ -15,7 +16,7 @@ export default function QRCodeDisplay({secret_string}){
                     <p>Scan with Google Authenticator app:</p>
                 </div>
                 <div className='w-full place-items-center object-center align-middle my-2 bg-sky-50 py-4'>
-                    <QRCode value={secret_string} size={200} />
+                    <QRCode value={secretKey} size={200} />
                 </div>
                 <div className='flex justify-between px-6 py-2'>
                     <button onClick={handleBack} className='border rounded-full px-5 py-2 hover:bg-gray-200 cursor-pointer'>Back</button>
