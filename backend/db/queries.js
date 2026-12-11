@@ -1,8 +1,13 @@
 import { dbPromise } from './database.js';
 
+export async function getAll(){
+    const db = await dbPromise
+    return await db.get(`SELECT * FROM users`)
+}
+
 export async function getUserByUsername(username) {
     const db = await dbPromise;
-    return db.get(`SELECT * FROM users WHERE username = ?`, [username]);
+    return await db.get(`SELECT * FROM users WHERE username = ?`, [username]);
 }
 
 export async function createUser(username, passwordHash) {
@@ -26,7 +31,7 @@ export async function saveLoginChallenge(userId, encryptedSecretKey, tempIdentif
 
 export async function getUserByTempId(tempIdentifier) {
     const db = await dbPromise;
-    return db.get(
+    return await db.get(
         `SELECT * FROM users WHERE temp_identifier = ? AND temp_expires_at > ?`,
         [tempIdentifier, Date.now()]
     );

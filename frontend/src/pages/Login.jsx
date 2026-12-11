@@ -1,7 +1,8 @@
 // Allows a component to store and update information (keep track of what the user types into the username and password fields)
 import { useState } from "react";
+import { API_BASE_URL } from "../lib/api";
 
-function Login() {
+function Login({ setSecretKey }) {
     // Store user input
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
@@ -24,7 +25,7 @@ function Login() {
 
         try {
             // Send login credentials to the backend
-            const response = await fetch('/api/login', {
+            const response = await fetch(`${API_BASE_URL}/api/login`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -35,28 +36,28 @@ function Login() {
                 })
             });
 
-            // Convert backend response into a JavaScript object
-            // Check if the backend rejected the credentials
-            if (response.status === 401) {
-                setError("Invalid username or password");
-                return;
-            }
+            const data = await response.json();
 
             // Handle other unsuccessful backend responses
             if (!response.ok) {
-                throw new Error("Login request failed");
+                throw new Error(data.message);
             }
-            const data = await response.json();
 
             // Temporarily verify that the secret key was received
-            console.log("Secret key received:", Boolean(data.secret_key));
-
+            const secret_key = data.secret_key
+            if (!secret_key){
+                window.location.hash = '#validate'
+            } else {
+                console.log("Secret key received:", (secret_key));
+                setSecretKey(secret_key)
+                window.location.hash = '#qrcode'
+            }
         } catch (err) {
             // Display error in developer console
             console.error("Login error:", err.message);
 
             // Display error to the user
-            setError("Unable to sign in. Please try again.");
+            setError(err.message);
         } finally {
         // Reset loading state after request completes
         setLoading(false);

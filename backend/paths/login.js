@@ -1,38 +1,59 @@
 import { Router } from 'express'
-import { parseUserInfo } from '../utils.js'
 import { verifyPassword } from '../password.js'
+import { getUserByUsername, saveLoginChallenge } from '../db/queries.js'
+import { createCipheriv, createHash, randomBytes, randomUUID } from 'node:crypto'
+import { generateSecret, generateURI } from 'otplib'
 const router = Router()
 
 router.post('/', async (req, res) => {
-    const [username, password] = parseUserInfo(req)
+    const {username, password} = req.body
 
-    // Temporary simulation of stored database password
-    // const storedHash = await hashPassword("TestPassword123");
+    // ensures user already exists in db
+    const user = await getUserByUsername(username)
+        if (!user){
+            return res.status(400).send(JSON.stringify({'message': "Username doesn't exist! Try a new one."}))
+        }
 
-    
-    // Verify password using salt embedded in stored hash
-    const isMatch = await verifyPassword(password, storedHash);
+    // verifies correct password
+    const {id, encrypted_secret_key, password_hash} = user
+    const validPassword = await verifyPassword(password, password_hash)
 
-    // Reject invalid credentials before MFA
-    if (!isMatch) {
-        return res.status(401).json({
-            message: "Invalid username or password"
-        });
+    if (!validPassword){
+        return res.status(400).send(JSON.stringify({'message': "Incorrect password!"}))
+    }
+
+    // create temp identifier to record initial login
+    const identifier = randomUUID()
+    const expiresAt = Date.now() + 300000
+    res.cookie('identifier', identifier, {expires: new Date(expiresAt), httpOnly: true, sameSite: 'Strict'})
+
+    // early return if user has already set up secret key
+    if (encrypted_secret_key){
+        return res.send(JSON.stringify({'message': 'Login successful!'}))
     }
 
     //generate secret key
+    const secret = generateSecret()
+    const qrUri = generateURI({ issuer: "MFA", label: username, secret })
+    
+    // encrypt secret_key
+    const symmetric_key = process.env.SYMMETRIC_KEY
+    const key = createHash('sha256').update(symmetric_key).digest()
+    const iv = randomBytes(12)
+    const cipher = createCipheriv('aes-256-gcm', key, iv)
+    const encrypted = Buffer.concat([
+        cipher.update(qrUri, 'utf8'),
+        cipher.final()
+    ])
+    const encrypted_key = [
+        iv.toString('base64'),
+        cipher.getAuthTag().toString('base64'),
+        encrypted.toString('base64')
+    ].join(':')
 
-    //symmetric encrytion of secret key and store in db
-
-    //send secret key plaintext and temporary id
-    //update db with temp id
-    const identifier = '123'
-    const secret_key = '...'
-
-    res.cookie('identifier', identifier, {expires: new Date(Date.now() + 300000), httpOnly: true, sameSite: 'Strict', })
-    .send(JSON.stringify({'secret_key': secret_key}))
+    // store encrypted key in db with temp id
+    await saveLoginChallenge(id, encrypted_key, identifier, expiresAt)
+    return res.send(JSON.stringify({'message': 'First login attempt successful!', 'secret_key': qrUri}))
 })
-
-
 
 export default router
