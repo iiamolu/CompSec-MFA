@@ -1,5 +1,6 @@
 import express from 'express'
 import cors from 'cors'
+import cookieParser from 'cookie-parser'
 import './db/database.js'
 // import { getUserByUsername, getAll } from './db/queries.js'
 import login from './paths/login.js'
@@ -17,6 +18,7 @@ app.use(
 
 // olu added next line, parses incoming JSON requests bodies
 app.use(express.json())
+app.use(cookieParser())
 
 app.use((req, res, next) => {
     res.header('Access-Control-Allow-Origin', process.env.CLIENT_URL)

@@ -1,6 +1,6 @@
 import { Router } from 'express'
 import { verifyPassword } from '../password.js'
-import { getUserByUsername, saveLoginChallenge } from '../db/queries.js'
+import { getUserByUsername, grantTempId, saveLoginChallenge } from '../db/queries.js'
 import { createCipheriv, createHash, randomBytes, randomUUID } from 'node:crypto'
 import { generateSecret, generateURI } from 'otplib'
 const router = Router()
@@ -29,6 +29,7 @@ router.post('/', async (req, res) => {
 
     // early return if user has already set up secret key
     if (encrypted_secret_key){
+        await grantTempId(id, identifier, expiresAt)
         return res.send(JSON.stringify({'message': 'Login successful!'}))
     }
 

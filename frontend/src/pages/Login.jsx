@@ -27,6 +27,7 @@ function Login({ setSecretKey }) {
             // Send login credentials to the backend
             const response = await fetch(`${API_BASE_URL}/api/login`, {
                 method: 'POST',
+                credentials: 'include',
                 headers: {
                     'Content-Type': 'application/json'
                 },
