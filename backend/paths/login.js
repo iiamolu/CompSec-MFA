@@ -1,9 +1,8 @@
 import { Router } from 'express'
-import { parseUserInfo } from '../utils.js'
 const router = Router()
 
 router.post('/', async (req, res) => {
-    const [username, password] = parseUserInfo(req)
+    const {username, password} = req.body
 
     
     //user-pword database query for pword and salt

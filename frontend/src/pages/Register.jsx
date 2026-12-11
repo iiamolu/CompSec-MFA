@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import './Register.css'
+import { API_BASE_URL } from '../lib/api'
 
 function Register() {
   const [username, setUsername] = useState('')
@@ -30,7 +31,7 @@ function Register() {
 
     setLoading(true)
     try {
-      const res = await fetch('/api/register', {
+      const res = await fetch(`${API_BASE_URL}/api/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username: name, password }), // never send "confirm"

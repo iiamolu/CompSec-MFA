@@ -1,5 +1,6 @@
 // Allows a component to store and update information (keep track of what the user types into the username and password fields)
 import { useState } from "react";
+import { API_BASE_URL } from "../lib/api";
 
 function Login() {
     // Store user input

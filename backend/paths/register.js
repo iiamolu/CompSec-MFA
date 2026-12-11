@@ -1,10 +1,8 @@
 import { Router } from 'express'
-import { parseUserInfo } from '../utils.js'
 const router = Router()
 
 router.post('/', async (req, res) => {
-    const [username, password] = parseUserInfo(req)
-
+    const {username, password} = req.body
     //if user already exists - res.send(duplicate account)
 
     // generate salt string

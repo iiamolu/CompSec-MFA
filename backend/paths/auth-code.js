@@ -2,9 +2,7 @@ import { Router } from 'express'
 const router = Router()
 
 router.post('/', async (req, res) => {
-    const body = await req.body
-    const id = body.id
-    const code = body.code
+    const {id, code} = req.body
 
     //user-secret database query -> secretkey
 
