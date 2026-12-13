@@ -12,7 +12,7 @@ export default function QRCodeDisplay({secret_string}){
         <main className="bg-sky-50 w-screen h-screen flex items-center justify-center">
             <div className="w-md h-md rounded-lg shadow-lg py-1 bg-white">
                 <div className='text-lg font-bold pl-6 py-3'>
-                    <p>Scan with Google Authenticator app:</p>
+                    <p>Scan with Your Authenticator app:</p>
                 </div>
                 <div className='w-full place-items-center object-center align-middle my-2 bg-sky-50 py-4'>
                     <QRCode value={secret_string} size={200} />

@@ -1,3 +1,7 @@
+import { fileURLToPath } from 'node:url'
+
+process.loadEnvFile(fileURLToPath(new URL('./.env', import.meta.url)))
+
 import express from 'express'
 import cors from 'cors'
 import './db/database.js'
