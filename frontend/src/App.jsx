@@ -3,6 +3,7 @@ import Login from './pages/Login.jsx'
 import Register from './pages/Register.jsx'
 import QRCodeDisplay from './pages/QRCode.jsx'
 import Validate from './pages/Validate.jsx'
+import LoginSuccess from './pages/LoginSuccess.jsx'
 
 function App() {
   const [hash, setHash] = useState(window.location.hash)
@@ -19,6 +20,7 @@ function App() {
       {hash === '#register' && <Register />}
       {hash === '#qrcode' && <QRCodeDisplay secretKey={secretKey} setSecretKey={setSecretKey} />}
       {hash === '#validate' && <Validate />}
+            {hash === '#success' && <LoginSuccess />}
     </>
   )
 }
