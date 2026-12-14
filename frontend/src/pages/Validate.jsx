@@ -7,7 +7,7 @@ export default function Validate() {
     const [loading, setLoading] = useState(false)
 
     function handleBack() {
-        window.location.href = '#qrcode'
+        window.location.href = '#login'
     }
 
     async function handleContinue() {
@@ -23,17 +23,20 @@ export default function Validate() {
         try {
             const response = await fetch(`${API_BASE_URL}/api/auth`, {
                 method: 'POST',
+                credentials: 'include',
                 headers: {
                     'Content-Type': 'application/json'
                 },
                 body: JSON.stringify({ code })
             })
 
+            const data = await response.json()
+
             if (!response.ok) {
-                throw new Error('Code validation failed')
+                throw new Error(data.message)
             }
-        } catch {
-            setError('Unable to validate the code. Please try again.')
+        } catch(err) {
+            setError(err.message)
         } finally {
             setLoading(false)
         }

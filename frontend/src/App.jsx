@@ -17,7 +17,7 @@ function App() {
     <>
       {hash === '#login' && <Login setSecretKey={setSecretKey}/>}
       {hash === '#register' && <Register />}
-      {hash === '#qrcode' && <QRCodeDisplay secret_string={secretKey} />}
+      {hash === '#qrcode' && <QRCodeDisplay secretKey={secretKey} setSecretKey={setSecretKey} />}
       {hash === '#validate' && <Validate />}
     </>
   )
