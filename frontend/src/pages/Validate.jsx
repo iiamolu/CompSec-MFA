@@ -35,6 +35,7 @@ export default function Validate() {
             if (!response.ok) {
                 throw new Error(data.message)
             }
+            window.location.hash = '#success'
         } catch(err) {
             setError(err.message)
         } finally {
