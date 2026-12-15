@@ -7,7 +7,7 @@ export default function Validate() {
     const [loading, setLoading] = useState(false)
 
     function handleBack() {
-        window.location.href = '#login'
+        window.location.hash = '#login'
     }
 
     async function handleContinue() {

@@ -2,11 +2,11 @@ import QRCode from 'react-qr-code'
 
 export default function QRCodeDisplay({secretKey, setSecretKey}){
     function handleBack(){
-        window.location.href = '#login'
+        window.location.hash = '#login'
     }
     function handleContinue(){
         setSecretKey('')
-        window.location.href = '#validate'
+        window.location.hash = '#validate'
     }
 
     return (
