@@ -6,7 +6,7 @@ import Validate from './pages/Validate.jsx'
 import LoginSuccess from './pages/LoginSuccess.jsx'
 
 function App() {
-  const [hash, setHash] = useState(window.location.hash)
+  const [hash, setHash] = useState('#login')
   const [secretKey, setSecretKey] = useState()
 
   useEffect(() => {
@@ -16,7 +16,7 @@ function App() {
   }, [])
   return (
     <>
-      {hash === '#login' && <Login setSecretKey={setSecretKey}/>}
+      {hash === '#login' && <Login setSecretKey={setSecretKey} />}
       {hash === '#register' && <Register />}
       {hash === '#qrcode' && <QRCodeDisplay secretKey={secretKey} setSecretKey={setSecretKey} />}
       {hash === '#validate' && <Validate />}

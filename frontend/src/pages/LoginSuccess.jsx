@@ -1,6 +1,6 @@
 export default function LoginSuccess() {
     function handleBackToLogin() {
-        window.location.href = '#login'
+        window.location.hash = '#login'
     }
 
     return (
